@@ -1,0 +1,47 @@
+/*
+ *Created April 2026 
+ *by Ian Smith-Chao
+ *This program is a servo potentiometer
+ */
+#include <Servo.h>
+
+Servo servoNumber1;
+
+// pins setup
+const int potentiometerPin = A0; 
+
+// Variables to store the raw sensor data and the converted angle
+int potentiometerValue; 
+float servoAngle;
+
+void setup() {
+  // Attach the servo motor to digital pin 9
+  servoNumber1.attach(9);
+  
+  // set the potentiometer pin as an input
+  pinMode(potentiometerPin, INPUT);
+  
+  // Initialize serial communication 
+  Serial.begin(9600);
+}
+
+void loop() {
+  // Read the voltage from the potentiometer 
+  potentiometerValue = analogRead(potentiometerPin);
+  
+  // calculation is (Value / Max Input Range) * Max Output Range
+  // this scales the 0-1023 range down to a 0-180 range the correct ratio
+  servoAngle = potentiometerValue * (180.0 / 1023.0);
+
+  // Command the servo motor to move to the calculated angle
+  servoNumber1.write(servoAngle);
+
+  // Output the data to the Serial Monitor so you can track see the angle and potentiometer reading
+  Serial.print("Potentiometer Reading: ");
+  Serial.print(potentiometerValue);
+  Serial.print(" | Calculated Servo Angle: ");
+  Serial.println(servoAngle);
+
+  // A 15ms delay allows the servo physical time to reach its new position
+  delay(15); 
+}
